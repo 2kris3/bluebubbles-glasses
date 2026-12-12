@@ -9,7 +9,7 @@ import { writeFileSync, existsSync } from "node:fs";
 export function startTunnel({ port, local, config, saveConfig, log }) {
   const exe = ["/opt/homebrew/bin/cloudflared", "/usr/local/bin/cloudflared"].find((p) => existsSync(p));
   if (!exe) { log("tunnel: cloudflared missing"); return; }
-  let url = null, child = null;
+  let url = null, child = null, wait = 5000;
   // a cloudflared left over from a crashed bridge would keep an old address alive: stop it (ours only, by pid file)
   const pidFile = join(local, "cloudflared.pid");
   if (existsSync(pidFile)) execFile("pkill", ["-F", pidFile, "-x", "cloudflared"], () => {});
@@ -20,11 +20,12 @@ export function startTunnel({ port, local, config, saveConfig, log }) {
     writeFileSync(pidFile, String(p.pid));
     const scan = (c) => {
       const m = String(c).match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
-      if (m && m[0] !== url) { url = m[0]; log("tunnel up", url); publish(url); }
+      if (m && m[0] !== url) { url = m[0]; wait = 5000; log("tunnel up", url); publish(url); }
     };
     p.stdout.on("data", scan);
     p.stderr.on("data", scan);
-    p.on("exit", (code) => { log("tunnel exited", code); url = null; setTimeout(run, 5000); });
+    // back off when Cloudflare refuses (it rate-limits new quick tunnels): 5 s, 10 s, ... up to 5 min
+    p.on("exit", (code) => { log("tunnel exited", code, "retry in", wait / 1000, "s"); url = null; setTimeout(run, wait); wait = Math.min(wait * 2, 300e3); });
   };
 
   const gh = (args) => new Promise((ok, bad) => execFile("gh", args, (e, out, err) => (e ? bad(new Error(err || e.message)) : ok(out))));
