@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>GlassPet</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ WELCOME ============ -->
+    <div id="welcome" class="screen">
+      <div class="welcome-wrap">
+        <div class="welcome-title">GlassPet</div>
+        <div class="welcome-sub">Hatch. Care. Bond.</div>
+        <canvas id="welcome-canvas" class="welcome-art" width="240" height="240"></canvas>
+        <div class="welcome-blurb">
+          A virtual pet that lives in real time.<br>
+          Check on it daily — feed, play, clean, evolve.
+        </div>
+        <button class="primary-btn focusable" data-action="welcome-start">Hatch a new pet</button>
+        <div class="welcome-row">
+          <button class="ghost-btn focusable" data-action="open-howto">How to play</button>
+          <button class="ghost-btn focusable" data-action="open-settings">Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ HOW TO PLAY ============ -->
+    <div id="how-to-play" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>How to play</h1>
+      </header>
+      <div class="content howto-content">
+
+        <div class="howto-section">
+          <div class="howto-heading">The basics</div>
+          <div class="howto-body">
+            Hatch one of four eggs and raise it through six life stages over
+            about a week of real time. Stats drift down while you're away, but
+            slowly — a check-in every day or two is plenty to keep your friend
+            happy and healthy.
+          </div>
+        </div>
+
+        <div class="howto-section">
+          <div class="howto-heading">Controls</div>
+          <div class="howto-grid">
+            <div class="howto-key">D-pad</div>
+            <div>Move focus between buttons</div>
+            <div class="howto-key">Select</div>
+            <div>Activate the focused button</div>
+            <div class="howto-key">Back</div>
+            <div>Return to the previous screen</div>
+          </div>
+        </div>
+
+        <div class="howto-section">
+          <div class="howto-heading">Caring for your pet</div>
+          <div class="howto-act">
+            <span class="howto-icon">&#127828;</span>
+            <div>
+              <b>Feed</b> — Full meal, snack, or water.
+              Snacks boost happiness but add weight.
+            </div>
+          </div>
+          <div class="howto-act">
+            <span class="howto-icon">&#127918;</span>
+            <div>
+              <b>Play</b> — Six mini-games (Rock Paper Scissors, Coin Flip,
+              Tic Tac Toe, Echo Dance, Star Catch, Hi-Lo). Wins boost happiness
+              and shape your pet's evolution.
+            </div>
+          </div>
+          <div class="howto-act">
+            <span class="howto-icon">&#127787;</span>
+            <div>
+              <b>Clean</b> — Pets poop every few hours. Clean it up
+              before cleanliness drops too low.
+            </div>
+          </div>
+          <div class="howto-act">
+            <span class="howto-icon">&#127769;</span>
+            <div>
+              <b>Sleep</b> — Restores energy. Pets won't accept
+              food or play while sleeping.
+            </div>
+          </div>
+          <div class="howto-act">
+            <span class="howto-icon">&#128138;</span>
+            <div>
+              <b>Medicine</b> — Cures sickness. Don't give it when
+              they're healthy or they'll feel worse.
+            </div>
+          </div>
+          <div class="howto-act">
+            <span class="howto-icon">&#128717;</span>
+            <div>
+              <b>Shop</b> — Spend coins on treats and accessories.
+              Earn coins from mini-games, daily check-in streaks, and
+              surprise events. Rare accessories rotate stock daily.
+            </div>
+          </div>
+          <div class="howto-act">
+            <span class="howto-icon">&#128073;</span>
+            <div>
+              <b>Discipline</b> — Pets sometimes beg, tantrum, or sulk.
+              Scold the fakers, comfort the genuinely sad. Discipline
+              shapes which adult form they become.
+            </div>
+          </div>
+        </div>
+
+        <div class="howto-section">
+          <div class="howto-heading">Life goes on</div>
+          <div class="howto-body">
+            The world follows the real clock — sunny days, dusk, and
+            starry nights. Sleeping at night restores extra energy.
+            Keep an eye out for shooting stars and visiting pets.
+            When a well-raised pet passes, its spirit blesses your next
+            egg, and every friend is remembered in the Hall of Fame.
+          </div>
+        </div>
+
+        <div class="howto-section">
+          <div class="howto-heading">???</div>
+          <div class="howto-body">
+            Rumors tell of a hidden fourth adult form for each line —
+            reached only by masters of care, discipline, and play…
+          </div>
+        </div>
+
+        <div class="howto-section">
+          <div class="howto-heading">Stats to watch</div>
+          <div class="howto-grid">
+            <div class="howto-key">&#127828; Hunger</div>
+            <div>Drops over time — feed regularly</div>
+            <div class="howto-key">&#9829; Happy</div>
+            <div>Drops without play and snacks</div>
+            <div class="howto-key">&#9763; Clean</div>
+            <div>Drops from poops and time</div>
+            <div class="howto-key">&#9889; Energy</div>
+            <div>Drops with activity, restored by sleep</div>
+            <div class="howto-key">&#10010; Health</div>
+            <div>Falls when other stats hit zero</div>
+          </div>
+        </div>
+
+        <div class="howto-section">
+          <div class="howto-heading">Lifecycle</div>
+          <div class="howto-body">
+            Egg (1h) &rarr; Baby (6h) &rarr; Child (1d) &rarr;
+            Teen (2d) &rarr; Adult (2d) &rarr; Senior. Total: about 7 days
+            of real time. How you care for your pet shapes which adult form
+            it grows into — three paths per species, twelve total.
+          </div>
+        </div>
+
+        <div class="howto-section">
+          <div class="howto-heading">Death &amp; new pets</div>
+          <div class="howto-body">
+            Neglect leads to sickness and eventually death. When your pet
+            passes you can hatch a new one. Past pets are remembered in
+            Settings &rarr; Pet history.
+          </div>
+        </div>
+
+        <div class="howto-section howto-footer">
+          Tip: tap the &#128202; stats button to see all numbers and your care score.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ EGG SELECT ============ -->
+    <div id="egg-select" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Choose your egg</h1>
+      </header>
+      <div class="egg-stage">
+        <button class="egg-nav focusable" data-action="egg-prev">&#9664;</button>
+        <div class="egg-display">
+          <canvas id="egg-canvas" width="200" height="200"></canvas>
+          <div class="egg-name" id="egg-name">Flame Egg</div>
+          <div class="egg-desc" id="egg-desc">Warm and fierce.</div>
+          <div class="egg-dots" id="egg-dots"></div>
+        </div>
+        <button class="egg-nav focusable" data-action="egg-next">&#9654;</button>
+      </div>
+      <nav class="nav-bar">
+        <button class="nav-item primary focusable" data-action="egg-confirm">Choose this egg</button>
+      </nav>
+    </div>
+
+    <!-- ============ NAME PET ============ -->
+    <div id="name-pet" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Name your pet</h1>
+      </header>
+      <div class="name-wrap">
+        <div class="name-display" id="name-display">_</div>
+        <div class="letter-grid" id="letter-grid"></div>
+      </div>
+      <nav class="nav-bar">
+        <button class="nav-item focusable" data-action="name-del">Delete</button>
+        <button class="nav-item primary focusable" data-action="name-confirm">Confirm</button>
+      </nav>
+    </div>
+
+    <!-- ============ MAIN ============ -->
+    <div id="main" class="screen hidden">
+      <header class="main-header">
+        <div class="pet-id">
+          <span id="pet-name-label">Pet</span>
+          <span class="pet-stage" id="pet-stage-label">Baby</span>
+        </div>
+        <div class="streak-badge hidden" id="streak-badge">&#128293;0</div>
+        <div class="coin-badge">&#129689; <span id="coin-label">0</span></div>
+        <div class="pet-age" id="pet-age-label">0d 0h</div>
+        <button class="gear-btn focusable" data-action="open-settings" title="Settings">&#9881;</button>
+      </header>
+      <div class="pet-stage-area">
+        <canvas id="pet-canvas" width="600" height="380"></canvas>
+        <div class="mood-bubble hidden" id="mood-bubble"></div>
+        <div class="mischief-bar hidden" id="mischief-bar">
+          <div class="mischief-label" id="mischief-label">Misbehaving!</div>
+          <div class="mischief-buttons">
+            <button class="mischief-btn focusable" data-action="mischief-comfort">&#129303; Comfort</button>
+            <button class="mischief-btn focusable" data-action="mischief-scold">&#128073; Scold</button>
+          </div>
+        </div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat" id="stat-hunger" title="Hunger">
+          <div class="stat-icon">&#127828;</div>
+          <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+        <div class="stat" id="stat-happy" title="Happiness">
+          <div class="stat-icon">&#9829;</div>
+          <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+        <div class="stat" id="stat-clean" title="Cleanliness">
+          <div class="stat-icon">&#9763;</div>
+          <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+        <div class="stat" id="stat-energy" title="Energy">
+          <div class="stat-icon">&#9889;</div>
+          <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+        <div class="stat" id="stat-health" title="Health">
+          <div class="stat-icon">&#10010;</div>
+          <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+      </div>
+      <nav class="action-rail">
+        <button class="rail-btn focusable" data-action="act-feed" title="Feed">&#127828;</button>
+        <button class="rail-btn focusable" data-action="act-play" title="Play">&#127918;</button>
+        <button class="rail-btn focusable" data-action="act-shop" title="Shop">&#128717;</button>
+        <button class="rail-btn focusable" data-action="act-clean" title="Clean">&#127787;</button>
+        <button class="rail-btn focusable" data-action="act-sleep" title="Sleep">&#127769;</button>
+        <button class="rail-btn focusable" data-action="act-medicine" title="Medicine">&#128138;</button>
+        <button class="rail-btn focusable" data-action="act-stats" title="Stats">&#128202;</button>
+      </nav>
+    </div>
+
+    <!-- ============ FEED MENU ============ -->
+    <div id="feed" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Feed</h1>
+      </header>
+      <div class="content">
+        <button class="big-action focusable" data-action="feed-meal">
+          <div class="big-action-icon">&#127857;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Full Meal</div>
+            <div class="big-action-sub">Big hunger boost. Weight +1.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="feed-snack">
+          <div class="big-action-icon">&#127852;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Sweet Snack</div>
+            <div class="big-action-sub">Small hunger boost. Happiness +. Weight +1.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="feed-water">
+          <div class="big-action-icon">&#128167;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Water</div>
+            <div class="big-action-sub">Refreshes. Small hunger + health.</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ PLAY MENU ============ -->
+    <div id="play" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Play</h1>
+      </header>
+      <div class="content">
+        <button class="big-action focusable" data-action="play-rps">
+          <div class="big-action-icon">&#9994;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Rock Paper Scissors</div>
+            <div class="big-action-sub">Quick — one round vs your pet.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="play-coin">
+          <div class="big-action-icon">&#129689;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Coin Flip</div>
+            <div class="big-action-sub">Call it. Heads or tails.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="play-ttt">
+          <div class="big-action-icon">&#10062;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Tic Tac Toe</div>
+            <div class="big-action-sub">You're X, pet is O.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="play-simon">
+          <div class="big-action-icon">&#129518;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Echo Dance</div>
+            <div class="big-action-sub">Repeat the direction sequence.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="play-reaction">
+          <div class="big-action-icon">&#10024;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Star Catch</div>
+            <div class="big-action-sub">Tap when the star appears.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="play-guess">
+          <div class="big-action-icon">&#127922;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Hi-Lo</div>
+            <div class="big-action-sub">Guess the secret number with hints.</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ MINI-GAME: ROCK PAPER SCISSORS ============ -->
+    <div id="game-rps" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Rock Paper Scissors</h1>
+        <span class="header-meta" id="rps-score">0-0</span>
+      </header>
+      <div class="content game-content">
+        <div class="rps-stage">
+          <div class="rps-side">
+            <div class="rps-label">You</div>
+            <div class="rps-show" id="rps-you">&#10067;</div>
+          </div>
+          <div class="rps-vs">vs</div>
+          <div class="rps-side">
+            <div class="rps-label">Pet</div>
+            <div class="rps-show" id="rps-pet">&#10067;</div>
+          </div>
+        </div>
+        <div class="rps-result" id="rps-result">Pick your move</div>
+        <div class="rps-buttons">
+          <button class="rps-btn focusable" data-action="rps-rock">
+            <div class="rps-btn-icon">&#9994;</div>
+            <div class="rps-btn-label">Rock</div>
+          </button>
+          <button class="rps-btn focusable" data-action="rps-paper">
+            <div class="rps-btn-icon">&#9995;</div>
+            <div class="rps-btn-label">Paper</div>
+          </button>
+          <button class="rps-btn focusable" data-action="rps-scissors">
+            <div class="rps-btn-icon">&#9996;</div>
+            <div class="rps-btn-label">Scissors</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MINI-GAME: COIN FLIP ============ -->
+    <div id="game-coin" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Coin Flip</h1>
+        <span class="header-meta" id="coin-score">0-0</span>
+      </header>
+      <div class="content game-content">
+        <div class="coin-stage">
+          <div class="coin" id="coin">?</div>
+        </div>
+        <div class="coin-result" id="coin-result">Call it</div>
+        <div class="coin-buttons">
+          <button class="coin-btn focusable" data-action="coin-heads">Heads</button>
+          <button class="coin-btn focusable" data-action="coin-tails">Tails</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MINI-GAME: TIC TAC TOE ============ -->
+    <div id="game-ttt" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Tic Tac Toe</h1>
+        <span class="header-meta" id="ttt-score">0-0</span>
+      </header>
+      <div class="content game-content">
+        <div class="ttt-status" id="ttt-status">Your turn (X)</div>
+        <div class="ttt-board" id="ttt-board">
+          <button class="ttt-cell focusable" data-ttt="0"></button>
+          <button class="ttt-cell focusable" data-ttt="1"></button>
+          <button class="ttt-cell focusable" data-ttt="2"></button>
+          <button class="ttt-cell focusable" data-ttt="3"></button>
+          <button class="ttt-cell focusable" data-ttt="4"></button>
+          <button class="ttt-cell focusable" data-ttt="5"></button>
+          <button class="ttt-cell focusable" data-ttt="6"></button>
+          <button class="ttt-cell focusable" data-ttt="7"></button>
+          <button class="ttt-cell focusable" data-ttt="8"></button>
+        </div>
+        <button class="ghost-btn focusable" id="ttt-reset" data-action="ttt-reset">New game</button>
+      </div>
+    </div>
+
+    <!-- ============ MINI-GAME: SIMON ============ -->
+    <div id="game-simon" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Echo Dance</h1>
+        <span class="header-meta"><span id="simon-round">Round 1</span></span>
+      </header>
+      <div class="content game-content">
+        <div class="simon-prompt" id="simon-prompt">Watch the pattern</div>
+        <div class="simon-pad">
+          <div class="simon-cell" id="simon-up">&#9650;</div>
+          <div class="simon-row">
+            <div class="simon-cell" id="simon-left">&#9664;</div>
+            <div class="simon-center" id="simon-center">&#11044;</div>
+            <div class="simon-cell" id="simon-right">&#9654;</div>
+          </div>
+          <div class="simon-cell" id="simon-down">&#9660;</div>
+        </div>
+        <div class="simon-status" id="simon-status">Get ready…</div>
+      </div>
+    </div>
+
+    <!-- ============ MINI-GAME: REACTION ============ -->
+    <div id="game-reaction" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Star Catch</h1>
+        <span class="header-meta" id="reaction-score">0/5</span>
+      </header>
+      <div class="content game-content">
+        <div class="reaction-stage" id="reaction-stage">
+          <div class="reaction-text" id="reaction-text">Press to start</div>
+          <div class="reaction-star hidden" id="reaction-star">&#10024;</div>
+        </div>
+        <button class="primary-btn focusable" data-action="reaction-tap">Tap</button>
+      </div>
+    </div>
+
+    <!-- ============ MINI-GAME: GUESS ============ -->
+    <div id="game-guess" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Hi-Lo</h1>
+        <span class="header-meta" id="guess-tries">Tries: 0</span>
+      </header>
+      <div class="content game-content">
+        <div class="guess-display">
+          <div class="guess-current" id="guess-current">50</div>
+          <div class="guess-hint" id="guess-hint">Guess 1-100</div>
+        </div>
+        <div class="guess-controls">
+          <button class="guess-btn focusable" data-action="guess-down10">-10</button>
+          <button class="guess-btn focusable" data-action="guess-down1">-1</button>
+          <button class="guess-btn primary focusable" data-action="guess-submit">Guess</button>
+          <button class="guess-btn focusable" data-action="guess-up1">+1</button>
+          <button class="guess-btn focusable" data-action="guess-up10">+10</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SHOP ============ -->
+    <div id="shop" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Shop</h1>
+        <span class="header-meta">&#129689; <span id="shop-coin-label">0</span></span>
+      </header>
+      <div class="content" id="shop-content">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- ============ HALL OF FAME ============ -->
+    <div id="album" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Hall of Fame</h1>
+      </header>
+      <div class="content" id="album-content">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- ============ STATS ============ -->
+    <div id="stats" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Pet Stats</h1>
+      </header>
+      <div class="content stats-content" id="stats-content">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- ============ EVOLVE OVERLAY ============ -->
+    <div id="evolve" class="screen hidden">
+      <div class="evolve-wrap">
+        <div class="evolve-title">Evolving…</div>
+        <canvas id="evolve-canvas" width="260" height="260"></canvas>
+        <div class="evolve-name" id="evolve-name">Pet</div>
+        <button class="primary-btn focusable" data-action="evolve-continue">Continue</button>
+      </div>
+    </div>
+
+    <!-- ============ DEATH ============ -->
+    <div id="death" class="screen hidden">
+      <div class="death-wrap">
+        <div class="death-title">Goodbye, friend</div>
+        <canvas id="death-canvas" width="200" height="200"></canvas>
+        <div class="death-summary" id="death-summary">Lived a quiet life.</div>
+        <button class="primary-btn focusable" data-action="death-hatch">Hatch a new pet</button>
+      </div>
+    </div>
+
+    <!-- ============ SETTINGS ============ -->
+    <div id="settings" class="screen hidden">
+      <header class="header compact">
+        <button class="back-btn focusable" data-action="back">&#8592;</button>
+        <h1>Settings</h1>
+      </header>
+      <div class="content">
+        <button class="big-action focusable" data-action="settings-sound">
+          <div class="big-action-icon">&#128266;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Sound: <span id="sound-label">On</span></div>
+            <div class="big-action-sub">Chiptune blips and jingles.</div>
+          </div>
+        </button>
+        <button class="big-action focusable" data-action="open-album">
+          <div class="big-action-icon">&#127942;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Hall of Fame</div>
+            <div class="big-action-sub">Every pet you've raised, remembered.</div>
+          </div>
+        </button>
+        <div class="setting-card">
+          <div class="setting-label">Check-in streak</div>
+          <div class="setting-value" id="streak-label">—</div>
+        </div>
+        <div class="setting-card">
+          <div class="setting-label">Device ID</div>
+          <div class="setting-value" id="device-id-label">—</div>
+        </div>
+        <button class="big-action focusable danger" data-action="settings-reset">
+          <div class="big-action-icon">&#9888;</div>
+          <div class="big-action-body">
+            <div class="big-action-title">Reset everything</div>
+            <div class="big-action-sub">Delete current pet, coins, items and all history.</div>
+          </div>
+        </button>
+        <div class="setting-footer">v1.0 · Meta Display Pet</div>
+      </div>
+    </div>
+
+    <!-- toast lives outside screens -->
+    <div id="toast" class="toast"></div>
+  </div>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
