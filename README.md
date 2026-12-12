@@ -9,7 +9,7 @@ Read and answer your iMessages on Meta Ray-Ban Display glasses, through the Blue
 
 ## Start (after the Mac restarts)
 
-    cd ~/bluebubbles-glasses && nohup node bridge/server.mjs > /dev/null 2>&1 &
+    cd ~/"Meta Display"/bluebubbles-glasses && nohup node bridge/server.mjs > /dev/null 2>&1 &
 
 Test on this Mac only, without a tunnel: `node bridge/server.mjs --no-tunnel`, then open
 `http://127.0.0.1:8795/#t=<token>&api=http://127.0.0.1:8795` (token is in `bridge/.local/config.json`).
