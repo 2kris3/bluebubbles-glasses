@@ -4,47 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
   <meta name="mrbd-web-app-capable" content="yes">
-  <meta name="application-name" content="Claude">
-  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Ask Claude from your Meta Ray-Ban Display glasses">
+  <meta name="theme-color" content="#000000">
   <title>Claude</title>
-  <style>
-    html, body { width: 600px; height: 600px; margin: 0; background: #000; color: #fff; font: 30px/1.4 -apple-system, system-ui, sans-serif; overflow: hidden; }
-    main { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; padding: 0 48px; box-sizing: border-box; }
-    h1 { color: #e8a27a; font-size: 44px; margin: 0 0 16px; }
-    button { margin-top: 28px; min-height: 88px; padding: 0 40px; font-size: 30px; color: #fff; background: #000; border: 3px solid #e8a27a; border-radius: 44px; }
-    button:focus { outline: 4px solid #fff; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><h1>Claude</h1><div id="msg">Connecting…</div></main>
-<script>
-// Launcher: finds the Mac mini's current address (kept in a secret gist) and opens Claude there.
-// The install link carries #k=<access key>&g=<gist id>; both are remembered on the glasses.
-(function () {
-  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-             set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var h = new URLSearchParams(location.hash.slice(1));
-  if (h.get("k")) LS.set("claudeKey", h.get("k"));
-  if (h.get("g")) LS.set("claudeGist", h.get("g"));
-  if (location.hash) history.replaceState(null, "", location.pathname);
-  var key = LS.get("claudeKey"), gist = LS.get("claudeGist"), msg = document.getElementById("msg");
-  function fail(t) {
-    msg.textContent = t;
-    var b = document.createElement("button"); b.textContent = "Try again";
-    b.onclick = function () { location.reload(); };
-    document.querySelector("main").appendChild(b); b.focus();
-    addEventListener("keydown", function (e) { if (e.key === "Enter") location.reload(); });
-  }
-  if (!key || !gist) return fail("Not set up. Scan the install code again.");
-  fetch("https://api.github.com/gists/" + encodeURIComponent(gist), { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (j) {
-      var url = JSON.parse(j.files["endpoint.json"].content).url;
-      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) throw new Error("bad address");
-      location.replace(url + "/?key=" + encodeURIComponent(key));
-    })
-    .catch(function () { fail("Can't find the Mac mini. Is it on?"); });
-})();
-</script>
+  <header>
+    <span class="brand"><span class="mark">✳</span> Claude</span>
+    <span id="status" class="status">Ready</span>
+  </header>
+
+  <main id="view" aria-live="polite">
+    <div id="welcome" class="welcome">
+      <p class="big">Ask me anything.</p>
+      <p class="hint">Pinch the box below to speak or write.</p>
+      <p class="hint">Or ask me to build an app for your glasses.</p>
+      <p class="hint">Swipe ↑ ↓ to read · ← → to move</p>
+    </div>
+    <div id="exchange" class="exchange" hidden>
+      <p id="question" class="question"></p>
+      <div id="answer" class="answer"></div>
+    </div>
+    <div id="appsView" class="apps-view" hidden>
+      <div id="appList" class="app-list"></div>
+      <div id="appsEmpty" class="welcome" hidden>
+        <p class="big">No apps yet.</p>
+        <p class="hint">Ask Claude something like<br>“Make me a pomodoro timer”.</p>
+        <p class="hint">Swipe back to return.</p>
+      </div>
+    </div>
+  </main>
+  <button id="openApp" class="focusable open-app" hidden></button>
+  <div id="more" class="more" hidden>▼ swipe down for more</div>
+
+  <footer>
+    <textarea id="prompt" class="focusable" rows="1" placeholder="Ask Claude…" aria-label="Ask Claude"></textarea>
+    <button id="speak" class="focusable icon" aria-label="Read answers aloud" aria-pressed="false"><span class="ico">🔈</span><span class="lbl">Voice</span></button>
+    <button id="placeBtn" class="focusable icon" aria-label="Share my location with Claude" aria-pressed="false"><span class="ico">📍</span><span class="lbl">Place</span></button>
+    <button id="appsBtn" class="focusable icon" aria-label="Your apps"><span class="ico">▦</span><span class="lbl">Apps</span></button>
+    <button id="reset" class="focusable icon" aria-label="New chat"><span class="ico">＋</span><span class="lbl">New</span></button>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
